@@ -1,69 +1,81 @@
 
-<p align="center">
-    <img src="Nordea_Logo.gif" width="width:900px"/>
+<p 
+align="center"/>
+    <img 
+    src="Nordea_Logo_Own.gif" 
+    alt="Nordea logo own!"
+    width="width:900px"
+    />
 </p>
 
-<p align="center">
+<p 
+align="center"/>
      <b>Microservice service challenge!</b>
 </p>
 
-<p align="center">
+<p 
+align="center"/>
     <img
-     src="Country_Service_Caption.png"
+    src="Country_Service_Caption.png"
     alt="Country service caption!"
     id="Country_Service_Nordea?trk=public_profile_see-credential"    
-    style="width:1600px;height:90px;"/>
+    style="width:1600px;height:90px;"
+    />
 </p> 
 
 - Implement a microservice which provides a list of countries and, in addition, provides more detailed information per country.
     - Requirements:
-        - `1.` Use spring-boot.
+        - `1.` Use ![Spring Boot.](https://img.shields.io/static/v1?style=for-the-badge&message=Spring+Boot.&color=6DB33F&logo=Spring+Boot&logoColor=FFFFFF&label=).
             - https://start.spring.io/.
             - https://spring.io/guides/gs/spring-boot/.
-        - `2.` Use maven.
+        - `2.` Use ![Apache-Maven](https://img.shields.io/badge/apache%20maven.-gray?style=for-the-badge&logo=apachemaven&logoColor=red).
             - https://spring.io/guides/gs/maven/.
             - https://www.baeldung.com/maven.
         - `3.` Use best practices and microservice approach.
         - `4.` Implement the following REST API with Spring Boot:
- 
-```JSON
-GET /countries/
-response:
-          {
-                   "countries": [
-                             {
-                                       "name": "Finland",
-                                       "country_code": "FI"
-                             },
-                             ...
-                   ]
-          }
-```
-```JSON
-GET /countries/{name}
-response:
-          {
-                   "name": "Finland",
-                   "country_code": "FI",
-                   "capital": "Helsinki",
-                   "population": 5491817,
-                   "flag_file_url": "<url to the flag file>"
-          }
-```
+        - `5.` Endpoints:
+            - **GET** `/countries/`: 
+                ```Json
+                GET /countries/
+                response:
+                        {
+                                "countries": [
+                                            {
+                                                    "name": "Finland",
+                                                    "country_code": "FI"
+                                            },
+                                            ...
+                                ]
+                        }
+                ```
+            - **GET** `/countries/{name}`:
+                ```JSON
+                GET /countries/{name}
+                response:
+                        {
+                                "name": "Finland",
+                                "country_code": "FI",
+                                "capital": "Helsinki",
+                                "population": 5491817,
+                                "flag_file_url": "<url to the flag file>"
+                        }
+                ```
 
-- `5.` Country service must fetch the relevant information for countries from some other service.
-	- You could use for example the following service: `https://countriesnow.space/`.
-- `6.` Test the implementation as well as it's needed from your perspective.
-- `7.` All the implementations must be runnable locally with our own computer. Write needed instructions to README.md file.
-- `8.` Publish all sources code and relevant files in GitHub or similar service and send the link to the repo so that the implementation can be reviewed.
+        - `6.` Country service must fetch the relevant information for countries from some other service.
+            - You could use for example the following service: `https://countriesnow.space/`.
+        - `7.` Test the implementation as well as it's needed from your perspective.
+        - `8.` All the implementations must be runnable locally with our own computer. Write needed instructions to README.md file.
+        - `9.` Publish all sources code and relevant files in GitHub or similar service and send the link to the repo so that the implementation can be reviewed.
 
-- You get bonus points if:
-    - You use and understand [Reactor](https://www.baeldung.com/reactor-core).
-    - You create a separate web application which utilizes the created REST API and shows the relevant country information in a browser.
+> [!NOTE]
+> - You get **bonus points** if:
+>   - ✅ You use and understand [Reactor](https://www.baeldung.com/reactor-core). ✅
+>   - ✅ You create a separate web application which utilizes the created REST API and shows the > relevant country information in a browser. ✅
 
 ## Technology Choices.
 
-- [![Spring Boot](https://img.shields.io/static/v1?style=for-the-badge&message=Spring+Boot&color=6DB33F&logo=Spring+Boot&logoColor=FFFFFF&label=)](https://spring.io/), [![WebFlux](https://img.shields.io/badge/Spring%20WebFlux-grey?style=for-the-badge&logo=spring)](https://docs.spring.io/spring-framework/reference/web/webflux.html) and [![Project Reactor.](https://img.shields.io/badge/Project_Reactor-grey?style=for-the-badge&logo=react&logoColor=FFFFFF)](https://projectreactor.io/)
+- [![Spring Boot](https://img.shields.io/static/v1?style=for-the-badge&message=Spring+Boot&color=FAFAFA&logo=Spring+Boot&logoColor=6DB33F&label=)](https://spring.io/), [![Spring WebFlux](https://img.shields.io/badge/Spring_WebFlux-FAFAFA?style=for-the-badge&logo=spring&logoColor=6DB33F&logoWidth=30&labelColor=FAFAFA)](https://docs.spring.io/spring-framework/reference/web/webflux.html) and [![Project Reactor.](https://img.shields.io/badge/Project_Reactor.-e5e5e5?style=for-the-badge&logo=react&logoColor=228B22&color=e5e5e5&labelColor=e5e5e5)](https://projectreactor.io/)
+
     - Since this project is based on **Reactor**, I chose **Spring WebFlux** to implement a reactive, non-blocking approach.
 - [![WebFlux-WebClient](https://img.shields.io/badge/WebClient.-grey?style=for-the-badge&logo=spring)](https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html)
     - 🍃 **Spring Framework** / **Spring Cloud** 🍃
@@ -142,22 +154,25 @@ response:
     - ❌ **Date-Based Versioning** ❌
         - API versions are identified by release dates (e.g., `2025-01-01`) instead of version numbers. The date is typically provided either as a **request header** (e.g., `API-Version: 2025-01-01`) or as a **query parameter** (e.g., `?api-version=2025-01-01`). Common for continuously evolving APIs, but dates are less intuitive than simple version numbers (e.g., `v1`, `v2`).
 
-- [![Resilience](https://img.shields.io/badge/Resilience-Retry_Pattern-success?style=for-the-badge)](https://projectreactor.io/docs/core/release/api/reactor/util/retry/Retry.html)
+- [![Resilience.](https://img.shields.io/badge/Resilience-Retry_Pattern_Class.-success?style=for-the-badge)](https://projectreactor.io/docs/core/release/api/reactor/util/retry/Retry.html)
     - The [theory](https://github.com/developersCradle/reactive-programming/tree/main/Spring%20WebFlux%20Microservices%20Patterns%20and%20Advanced%20Resilience/Section%2008#retry-pattern---intro) implemented here!
         - All APIs implement **resilience** using the **Retry Pattern**.
             - Retry only **5xx** errors.
-- [![ISO 3166-1 Alpha-2](https://img.shields.io/badge/Standard-ISO_3166--1_Alpha--2-blue?style=for-the-badge)](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)
+- [![International Standard For Country Codes.](https://img.shields.io/badge/international_Standard_For_Country_Code-ISO_3166--1_Alpha--2.-blue?style=for-the-badge)](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)
     - Country letter representation "**two letters**" [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) will be used, since it was in specifications.
 
 ### Prerequisites:
+
 - Latest Java JDK is fine to run commands.
 - Latest Docker.
 
 # Not sure things ⚠️👀?
 
-- I am not sure that, am I utilizing the **.subscribe** rightly. Like in this example, I don't have any of such in code directly `.subscribe(this::someFunction, this::someFunctionIfErrorHappened);`. My service is simple passing data to front end by means of **Project Reactor**. Well, yes if there would be db attached, then this would be suitable approach, but I didn't come any use for such case.
+- I am not sure that, am I utilizing the **.subscribe** rightly. Like in this example, I don't have any of such in code directly `.subscribe(this::someFunction, this::someFunctionIfErrorHappened);`. My service is simple passing data to front end by means of **Project Reactor**. Well, yes if there would be database attached, then this would be suitable approach, but I didn't come any use for such case.
 
 - Other thing is the **Subscriptions** itself, I should make SSE end point to back end and Angular app would listen this stream for new countries? Now its just service for REST API call in world of **Project Reactor**.
+    - [![Server-Sent Events.](https://img.shields.io/badge/Web_Standard-Server--Sent_Events.-blue?style=for-the-badge)](https://www.baeldung.com/spring-server-sent-events)
+        - The [theory](https://github.com/developersCradle/designg-patterns-and-software-architecture/tree/main/Fundamentals%20of%20Backend%20Engineering/Section%2002#publish-subscribe-pubsub-) implemented here!
 
 # How to run!
 
